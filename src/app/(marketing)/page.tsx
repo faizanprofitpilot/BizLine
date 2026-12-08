@@ -127,53 +127,69 @@ export default function MarketingHomePage() {
 
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-[#F7F1E8]">
+        {/* Desktop: absolute full-bleed art behind copy */}
         <Image
           src="/hero-bg.png"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="object-contain object-center scale-90 sm:scale-95 md:object-right md:scale-100"
+          className="hidden object-cover object-right md:block"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F7F1E8] via-[#F7F1E8]/75 to-transparent md:via-[#F7F1E8]/55" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background to-transparent" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#F7F1E8] via-[#F7F1E8]/55 to-transparent md:block" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-background to-transparent md:h-20" />
 
-        <div className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl items-center px-6 py-20 lg:px-10 lg:py-28">
-          <div className="max-w-xl">
-            <p className="animate-fade-up font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-              BizLine
-            </p>
-            <h1 className="animate-fade-up-delay-1 mt-5 font-display text-[2.5rem] font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              Never miss another customer call.
-            </h1>
-            <p className="animate-fade-up-delay-2 mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Paste your website. Get a dedicated business phone number with an
-              AI receptionist that answers calls 24/7. Prefer to keep your existing
-              number? Forward it to your BizLine line through your phone provider.
-            </p>
-            <div className="animate-fade-up-delay-3 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link href="/signup" className={cn(buttonVariants({ size: "xl" }))}>
-                Get started
-                <ArrowRight className="size-4 transition-transform group-hover/button:translate-x-0.5" />
-              </Link>
-              <a
-                href={`tel:${DEMO_PHONE_E164}`}
-                className={cn(buttonVariants({ variant: "outline", size: "xl" }))}
-              >
-                <Phone className="size-4" />
-                {DEMO_PHONE_DISPLAY}
-              </a>
+        <div className="relative mx-auto flex max-w-7xl flex-col md:min-h-[calc(100dvh-4rem)] md:justify-center">
+          <div className="px-6 pb-8 pt-16 sm:pt-20 md:px-6 md:py-20 lg:px-10 lg:py-28">
+            <div className="max-w-xl">
+              <p className="animate-fade-up font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+                BizLine
+              </p>
+              <h1 className="animate-fade-up-delay-1 mt-5 font-display text-[2.5rem] font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+                Never miss another customer call.
+              </h1>
+              <p className="animate-fade-up-delay-2 mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                Paste your website. Get a dedicated business phone number with an
+                AI receptionist that answers calls 24/7. Prefer to keep your existing
+                number? Forward it to your BizLine line through your phone provider.
+              </p>
+              <div className="animate-fade-up-delay-3 mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link href="/signup" className={cn(buttonVariants({ size: "xl" }))}>
+                  Get started
+                  <ArrowRight className="size-4 transition-transform group-hover/button:translate-x-0.5" />
+                </Link>
+                <a
+                  href={`tel:${DEMO_PHONE_E164}`}
+                  className={cn(buttonVariants({ variant: "outline", size: "xl" }))}
+                >
+                  <Phone className="size-4" />
+                  {DEMO_PHONE_DISPLAY}
+                </a>
+              </div>
+              <p className="animate-fade-up-delay-3 mt-4 text-sm text-muted-foreground">
+                Hear how it sounds — call our live AI demo, or{" "}
+                <a
+                  href={`#${DEMO_SECTION_ID}`}
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  learn more
+                </a>
+                .
+              </p>
             </div>
-            <p className="animate-fade-up-delay-3 mt-4 text-sm text-muted-foreground">
-              Hear how it sounds — call our live AI demo, or{" "}
-              <a
-                href={`#${DEMO_SECTION_ID}`}
-                className="font-medium text-primary underline-offset-4 hover:underline"
-              >
-                learn more
-              </a>
-              .
-            </p>
+          </div>
+
+          {/* Mobile: stacked full-bleed illustration under copy */}
+          <div className="relative w-full min-h-[42dvh] md:hidden">
+            <Image
+              src="/hero-bg.png"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[72%_center]"
+            />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F7F1E8] to-transparent" />
           </div>
         </div>
       </section>
